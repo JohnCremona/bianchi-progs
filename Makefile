@@ -26,7 +26,7 @@ LIBDIR = $(ECLIB_BASE)/lib
 #  is much slower: e.g. with level (128), field 1 it takes 20m instead
 #  of <1s.
 
-GCC=ccache g++ -std=c++17 -fmax-errors=1
+GCC= ccache g++ -std=c++17 -fmax-errors=1
 CC = $(GCC)
 
 # to disable checking of assert() use the following:
@@ -119,7 +119,7 @@ include Makefile.deps
 %.o:   %.cc
 	$(CC) $(CFLAGS) $<
 
-TESTS = fieldinfo tquads qidltest tratquad looptest homtest hecketest newhecke newhecke_modp make_nsp display_nsp display_nsp_loop make_nsp_loop basechange makenf moreap moreap1 nftest nflist dimtable dimtable_all dimtabeis dimtabnew dimtabtwist modularity modularity_modp P1Ntest dimtable_modp hecketest_modp makenf_modp makenf_loop nflist_loop rewrite_eigs qidl_labels swan_test swan_hom_test make_geodata int_hom lf1_periods list_nsp list_nsp_loop
+TESTS = fieldinfo tquads qidltest tratquad looptest homtest hecketest newhecke newhecke_modp make_nsp display_nsp display_nsp_loop make_nsp_loop basechange makenf moreap moreap1 nftest nflist dimtable dimtable_all dimtabeis dimtabnew dimtabtwist modularity modularity_modp P1Ntest dimtable_modp hecketest_modp makenf_modp makenf_loop nflist_loop rewrite_eigs qidl_labels swan_test swan_hom_test make_geodata int_hom lf1_periods list_nsp list_nsp_loop  compare_dim1_nf compare_dim1_nf_loop
 
 tests: sources $(TESTS)
 

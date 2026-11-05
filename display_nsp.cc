@@ -9,7 +9,9 @@
 
 #define MAXPRIME 10000
 
-// switch on//off different formats for eigenvalue display
+// Switch on//off different formats for eigenvalue display.  Integral
+// coords is most compact but relative or absolute are more
+// human-readable.
 
 const int SHOW_AP_RELATIVE = 0;
 const int SHOW_AP_ABSOLUTE = 0;

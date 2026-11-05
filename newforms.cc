@@ -2851,10 +2851,16 @@ void newforms::conjugate(int debug)
   std::transform(badprimes.begin(), badprimes.end(), conj_badprimes.begin(),
                  [](const Quadprime& Q){return Q.conj();});
   std::sort(conj_badprimes.begin(), conj_badprimes.end());
+  for (int i=0; i<(int)badprimes.size(); i++)
+    {
+      bad_prime_conjugation_permutation.push_back(std::find(badprimes.begin(), badprimes.end(), conj_badprimes[i].conj()) - badprimes.begin());
+    }
+
   badprimes = conj_badprimes;
   if (debug)
     {
       cout<<"Conjugate level's bad primes: "<<badprimes<<endl;
+      cout << "bad_prime_conjugation_permutation: " << bad_prime_conjugation_permutation << endl;
       cout<<"Now conjugating individual newforms:"<<endl;
     }
 

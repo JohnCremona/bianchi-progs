@@ -2528,14 +2528,18 @@ int Newform::input_from_file(int verb)
         }
 
       // Self-twist discriminant or 0 (if class number even):
-      fdata >> CMD;
-      self_twist_flag = (CMD<0);
+      int cmd;
+      fdata >> cmd;
+      self_twist_flag = (cmd<0);
+      CMD = INT(cmd);
+      cm = (self_twist_flag? cmd : 1); // 1 means not known
       if (verb>1)
         {
           cout << "--> CMD = " << CMD;
           if (self_twist_flag)
             cout << " (self-twist)";
           cout  << endl;
+          cout << "--> cm = " << cm << endl;
         }
 
       // Number of nontrivial unramified quadratic twists up to Galois conjugace:
@@ -2552,6 +2556,8 @@ int Newform::input_from_file(int verb)
       abs_emb = FieldIso(*F); // identity
       // cout << "--> Absolute field: " << *HFabs << endl;
       // cout << "--> Embedding into absolute field: " << abs_emb << endl;
+      CMD = INT(0);
+      cm = 1; // not set
     }
 
   // read integral basis info for HFabs
@@ -2945,9 +2951,14 @@ void Newform::conjugate(int debug)
       cout << "Conjugate eQ values:  " << eQlist() << endl;
     }
 
-  // Conjugate aP coeffs (for all P, not just good P, both as
+  // Conjugate the aP maps (for all P, not just good P, both as
   // FieldElement-s in aPmap_abs and as integral coefficients in
-  // aPmap_int_coords:
+  // aPmap_int_coords, by swapping the values at P, P.conj().  Also,
+  // if the character is nontrivial (then we must have C4 class group,
+  // or there would not be any a(P) anyway), we also swap the factors
+  // (1+i) and (1-i), as otherwise we would be storing a newform with
+  // character chi_3 not chi_1.  The conj() method for class
+  // FieldMQElement does this.
 
   map<Quadprime, FieldMQElement> aPmap_conj;
   map<Quadprime, FieldElement> aPmap_abs_conj;
@@ -2959,16 +2970,25 @@ void Newform::conjugate(int debug)
       const auto& it = aPmap.find(P_conj);
       assert (it!=aPmap.end());
 
-      aPmap_conj[P] = it->second;
-      aPmap_abs_conj[P] = aPmap_abs.at(P_conj);
-      if (abs_deg>1) // else we have not filled aPmap_int_coords
-        aPmap_int_coords_conj[P] = aPmap_int_coords.at(P_conj);
-   }
+      FieldMQElement aPconj = it->second; // = a(Pconj) in relative field
+      if (!triv_char)
+        aPconj = aPconj.conj(); // see preceding comment
+      aPmap_conj[P] = aPconj;
+
+      FieldElement aPconj_abs = embed_eigenvalue(aPconj, abs_emb, im_gens);
+      aPmap_abs_conj[P] = aPconj_abs;
+
+      // Skip to next P in degree 1 as  we do not use aPmap_int_coords
+      if (abs_deg==1)
+        continue;
+
+      aPmap_int_coords_conj[P] = HO.integral_coords(aPconj_abs);
+    }
 
   aPmap = aPmap_conj;
   aPmap_abs = aPmap_abs_conj;
-  if (abs_deg>1) // else we have not filled aPmap_int_coords
-    aPmap_int_coords = aPmap_int_coords_conj;
+  aPmap_int_coords = aPmap_int_coords_conj;
+
   if (debug)
     {
       cout << "Conjugate aP values:  " << endl;
@@ -3021,13 +3041,13 @@ int compare_dim1_newforms(const newform& f, const Newform& F, int verbose)
   vector<long> faP = f.aplist;
   if (FaP.size() > faP.size())
     {
-      if (verbose) cout << label << ": reducing F's aP list from " << FaP.size() << " to " << faP.size() << " entries" << endl;
+      if (verbose>1) cout << label << ": reducing F's aP list from " << FaP.size() << " to " << faP.size() << " entries" << endl;
       FaP.resize(faP.size());
     }
   else
     if (faP.size() > FaP.size())
       {
-        if (verbose) cout << label << ": reducing f's aP list from " << faP.size() << " to " << FaP.size() << " entries" << endl;
+        if (verbose>1) cout << label << ": reducing f's aP list from " << faP.size() << " to " << FaP.size() << " entries" << endl;
         faP.resize(FaP.size());
       }
   vector<long> Fap(FaP.size());
@@ -3035,6 +3055,32 @@ int compare_dim1_newforms(const newform& f, const Newform& F, int verbose)
   if (faP!=Fap)
     {
       if (verbose) cout << label << ": F has aP\n" << Fap << ", but f has\n" << faP << endl;
+      ok = 0;
+    }
+
+  // Compare base-change status (yes, yes up to twist, no, unknown)
+  // Convert more detailed value for dim-1 newforms
+  int f_bcc = f.bc;
+  int f_bc = (f_bcc==4? 2 : sign(f_bcc));
+  int F_bc = F.base_change_code();
+  // cout << label << ": f_bcc = " << f_bcc << ", f_bc = " << f_bc << ", F_bc = " << F_bc << endl;
+  if (f_bc!=F_bc)
+    {
+      if (verbose) cout << label << ": F has base change code " << F_bc << ", but f has " << f_bc << endl;
+      ok = 0;
+    }
+
+  // compare cm codes (-d or 0 or 1 if not set)
+  if ((f.cm!=F.cm_code()) && F.cm_code()!=1 /* not set */)
+    {
+      if (verbose) cout << label << ": F has CM code " << F.cm_code() << ", but f has code " << f.cm << endl;
+      ok = 0;
+    }
+
+  // compare self-twist discriminants (D or 0, always set)
+  if (f.CMD!=F.self_twist_discriminant())
+    {
+      if (verbose) cout << label << ": F has CMD = " << F.self_twist_discriminant() << ", but f has " << f.CMD << endl;
       ok = 0;
     }
   return ok;

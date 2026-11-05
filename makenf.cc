@@ -101,7 +101,7 @@ int main ()
                       <<" into data for conjugate level "<<conj_label
                       <<" and resorting"<<endl;
                  newforms nfbar(nf);
-                 nfbar.conjugate();
+                 nfbar.conjugate(/* debug */ 0);
                  nfbar.sort_lmfdb();
                  cout << "Writing conjugate data to file "
                       <<conj_efilename<<"..."<<flush;
