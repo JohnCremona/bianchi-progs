@@ -9,7 +9,7 @@ SwanData Quad::SD;
 
 /****************************************************************
 
- Code for reading face relations from file 'geodata.dat'
+ Code for reading face relations from  geodata files
 
 ***************************************************************/
 
@@ -114,7 +114,7 @@ vector<vector<POLYGON>> read_polygons(string subdir, int verbose)
 
   stringstream ss;
   if (subdir.empty())
-    subdir = "geodata";
+    subdir = getenv_with_default("GEODATA_DIR", "geodata");
   ss << subdir << "/geodata_" << Quad::d << ".dat";
   geodata.open(ss.str().c_str());
   if (!geodata.is_open())
@@ -223,7 +223,7 @@ vector<POLYGON> hexagons;
 
 // Global functions to be used once during setting the field:
 
-// read from data file 'geodata/geodata_{d}.dat' into global variables alphas, sigmas,
+// read from data file 'geodata_{d}.dat' into global variables alphas, sigmas,
 // aaa_triangles, aas_triangles, squares, hexagons
 void read_data(int verbose=0);
 
@@ -276,7 +276,7 @@ void Quad::setup_geometry(int debug)
       cout << "sigmas:\n";
       for(int i=0; i<n_sigmas; i++) cout<<i<<": "<<sigmas[i]<<endl;
     }
-  read_data(debug); // read remaining alphas and sigmas and all faces from geodat.dat
+  read_data(debug); // read remaining alphas and sigmas and all faces from geodata.dat
   if (debug)
     {
       cout << "alpha_denoms:\n";
@@ -779,8 +779,9 @@ void read_data(int verbose)
   char G;
   POLYGON poly;
 
+  string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
   stringstream ss;
-  ss << "geodata/geodata_" << Quad::d << ".dat";
+  ss << geodata_dir << "/geodata_" << Quad::d << ".dat";
   geodata.open(ss.str().c_str());
   if (!geodata.is_open())
     {

@@ -8,7 +8,8 @@ homspace::homspace(const Qideal& I, scalar mod, int hp, int verb, scalar ch)
   :verbose(verb), plusflag(hp), N(I), P1(I), characteristic(ch), modulus(mod), hmod(0),
    triv_char_subdim(-1), triv_char_dual_subdim(-1), triv_char_cuspidal_subdim(-1)
 {
-  Quad::setup_geometry("geodata", 0); // will do nothing after the first time called
+  string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
+  Quad::setup_geometry(geodata_dir,  0); // will do nothing after the first time called
   nsymb = P1.size();
 
   if (verbose)

@@ -159,7 +159,8 @@ int main ()
    }
  else
    {
-     Quad::setup_geometry();
+     string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
+     Quad::setup_geometry(geodata_dir);
      long minn(1), maxn(10);
      int s;
      mat22 M;

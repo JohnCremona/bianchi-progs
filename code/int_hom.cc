@@ -49,14 +49,15 @@ int main ()
       debug = DEBUG;
       verbose = VERBOSE;
 
-      if (Quad::SD.read("geodata", 0)<2)
+      string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
+      if (Quad::SD.read(geodata_dir, 0)<2)
         {
           cout << "No geodata file exists for D = " << D << endl;
           cout << "Run make_geodata first!" << endl;
           continue;
         }
       Quad::SD.set_timer_status(verbose);
-      Quad::setup_geometry("geodata", verbose);
+      Quad::setup_geometry(geodata_dir, verbose);
 
       debug = DEBUG;
       verbose = VERBOSE;

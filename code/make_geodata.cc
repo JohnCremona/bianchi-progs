@@ -25,9 +25,10 @@ int main ()
 
   // See if precomputed geometry data already exists
 
+  string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
   if (verbose)
-    cout << "Reading data from geodata/geodata_"<<d<<".dat if possible, else creating from scratch..." <<endl;
-  Quad::setup_geometry("geodata", verbose);
+    cout << "Reading data from " << geodata_dir << "/geodata_"<<d<<".dat if possible, else creating from scratch..." <<endl;
+  Quad::setup_geometry(geodata_dir, verbose);
   if (verbose)
     cout << "done."<<endl;
   cout << Quad::SD.get_alphas().size()<<" alphas, "<<Quad::SD.get_sigmas().size()<<" sigmas"<<endl;

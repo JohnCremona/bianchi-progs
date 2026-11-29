@@ -50,9 +50,10 @@ int main ()
       debug = DEBUG;
       verbose = VERBOSE;
 
+      string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
       if (verbose)
-        cout << "Reading data from geodata/geodata_"<<d<<".dat if possible, else creating from scratch..." <<flush;
-      Quad::setup_geometry("geodata", verbose);
+        cout << "Reading data from " << geodata_dir << "/geodata_"<<d<<".dat if possible, else creating from scratch..." <<flush;
+      Quad::setup_geometry(geodata_dir, verbose);
       auto alphas = Quad::SD.get_alphas();
       auto sigmas = Quad::SD.get_sigmas();
       if (verbose)
@@ -85,7 +86,7 @@ int main ()
       cout << endl;
 
 #ifdef COMPARE_OLD
-      vector<vector<POLYGON>> all_polys = read_polygons("geodata", verbose);
+      vector<vector<POLYGON>> all_polys = read_polygons(geodata_dir, verbose);
       int nT = all_polys[0].size(), nU = all_polys[1].size(), nQ = all_polys[2].size(), nH = all_polys[3].size();
       vector<CuspList> all_faces(nT+nU+nQ+nH);
       std::transform(all_polys[0].begin(), all_polys[0].end(), all_faces.begin(),
