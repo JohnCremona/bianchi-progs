@@ -74,8 +74,13 @@ private:
   // For each genus class c we count how many primes P in class c have
   // a(P)=0, to aid in detecting self-twist forms.
   vector<int> genus_class_trivial_counter;
-  // list of possible self-twist discriminants, initially depends only
-  // on the level but may be cut down later
+
+  // list of possible self-twist discriminants for this newform (all
+  // discriminant divisors of field discriminant except 1 if not
+  // trivial character, or for forms with trivial character, only
+  // those D for chiech ch_D(Q)=+1 for all prime powers Q||N.  These
+  // initially depend only on the level and triv_char flag , but may
+  // be cut down later.
   vector<INT> possible_self_twists;
 
   int self_twist_flag; // -1 for unknown, 0 for no, 1 for yes
@@ -323,8 +328,13 @@ private:
   mat_m T_mat;  // matrix of splitting operator
   string T_name;  // name of splitting operator
   vector<ZZX> factors; // list of multiplicity-1 irreducible factor of charpoly(T)
-  // list of possible self-twist discriminants depending only on the level
-  vector<INT> possible_self_twists;
+
+  // list of possible self-twist discriminants for forms (all
+  // discriminant divisors of field discriminant except 1, or for
+  // forms with trivial character, only those D for chiech ch_D(Q)=+1
+  // for all prime powers Q||N.  These initially depend only on the
+  // level and triv_char flag for each Newforms, but may be cut later.
+  vector<INT> possible_self_twists, possible_self_twists_triv_char;
 
   // Return the char poly of T on the new cuspidal subspace using the
   // oldspaces to obtain the old factors with correct multiplicities.

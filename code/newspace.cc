@@ -167,7 +167,7 @@ Newform::Newform(Newspace* x, int ind, const ZZX& f, int verbose)
   // Initialise book-keeping data for eigenvalue computation
   HFrel = new FieldMQExt(*F);
   // cout << "HFrel set to " << HFrel << " with field pointer " << HFrel->base() << endl;
-  possible_self_twists = nsp->possible_self_twists;
+  possible_self_twists = (triv_char? nsp->possible_self_twists_triv_char : nsp->possible_self_twists );
   int self_twist_possible = !possible_self_twists.empty();
   if (verbose && n2r)
     {
@@ -602,7 +602,8 @@ Newspace::Newspace(homspace* h1, int maxnp, int maxc, int triv_char_only, int ve
   Hmod = to_ZZ(H1->hmod);
   Ndivs = alldivs(N, 1); // 1 for proper, i.e. excude N itself
   badprimes = N.factorization().sorted_primes();
-  possible_self_twists = N.possible_unramified_twists();
+  possible_self_twists = N.possible_unramified_twists(0);
+  possible_self_twists_triv_char = N.possible_unramified_twists(1);
 
   if(verbose && Hden>1)
     cout<<"H has dimension "<<dimH<<", cuspidal dimension "<<cdimH<<", denominator "<<Hden<<endl;

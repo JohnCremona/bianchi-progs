@@ -98,6 +98,10 @@ public:
   // For each genus class c we count how many primes P in class c have
   // a(P)=0, to aid in detecting self-twist forms.
   vector<int> genus_class_trivial_counter;
+
+  // list of possible self-twist discriminants for forms with trivial
+  // character, initially depends only on the level but may be cut
+  // down later
   vector<INT> possible_self_twists;
 
   newform(void) :basis(0), aplist(0) {;}

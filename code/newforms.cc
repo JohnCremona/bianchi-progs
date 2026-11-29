@@ -865,7 +865,11 @@ newforms::newforms(const Qideal& iN, scalar mod, int disp, scalar ch)
       nulist = make_nulist(N);
       if (verbose>1)
         cout<<"nulist: "<<nulist<<endl;
-      possible_self_twists = N.possible_unramified_twists();
+      // The newforms class only handles forms with trivial character,
+      // so the list of possible self-twist discriminants only
+      // includes those D for which chi_D(Q)=+1 for all prime powers
+      // Q||N
+      possible_self_twists = N.possible_unramified_twists(1);
       if (verbose>1)
         cout<<"possible unramified self twist discriminants at this level: "<<possible_self_twists<<endl;
     }

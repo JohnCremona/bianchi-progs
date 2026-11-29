@@ -152,8 +152,9 @@ public:
                                           // or same reduced mod 2^{r-1} when contract=1
   int has_square_class() {return (genus_class()==0);}
 
-  vector<INT> possible_unramified_twists();  // sublist of Quad::all_disc_factors() consisting of those D not 1
-                                               // for which chi_D(Q)=+1 for all prime powers Q||N
+  // sublist of Quad::all_disc_factors() consisting of those D not 1
+  // (if flag) for which chi_D(Q)=+1 for all prime powers Q||N
+  vector<INT> possible_unramified_twists(int flag);
 
   // return J such that J^2 is equivalent to this (or J^2*this is
   // principal if anti==1), or if no such J exists (i.e., if the ideal

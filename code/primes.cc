@@ -811,12 +811,26 @@ vector<int> Qideal::genus_character()
   return bits(genus_class(), Quad::prime_disc_factors.size());
 }
 
-vector<INT> Qideal::possible_unramified_twists()  // sublist of Quad::all_disc_factors() consisting of those D not 1
-                                                    // for which chi_D(Q)=+1 for all prime powers Q||N
+ // sublist of Quad::all_disc_factors() consisting of those D not 1
+// (if flag) for which chi_D(Q)=+1 for all prime powers Q||N
+vector<INT> Qideal::possible_unramified_twists(int flag)
 {
   vector<INT> discs;
   if (Quad::class_group_2_rank == 0)
     return discs;
+
+
+  if (!flag) // return all discriminant divisors of field disc except 1
+    {
+      auto Dtest = [](const INT& D)      { return !(D.is_one()); };
+      std::copy_if(Quad::all_disc_factors.begin(), Quad::all_disc_factors.end(),
+                   std::back_inserter(discs),
+                   Dtest);
+      return discs;
+    }
+
+  // else return a more restricted list
+
   vector<QuadprimePower> Qlist = Factorization(*this).prime_powers();
   auto Qtest = [](const INT& D)
   {
