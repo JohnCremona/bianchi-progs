@@ -59,7 +59,7 @@ P101b:	sqrt(6) 	= a1 	= [0,1]
 
 First 138 traces: [ 2 0 2 4 0 0 0 4 0 2 0 0 0 0 4 0 0 0 -8 0 0 0 4 4 0 0 4 0 0 0 0 0 22 12 22 2 8 0 0 16 16 0 0 0 0 0 0 0 4 -8 -8 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 22 0 0 0 0 0 0 -12 -12 12 12 0 4 4 0 0 0 0 4 16 0 0 0 0 0 0 0 0 0 0 0 0 0 22 22 22 8 8 0 0 0 0 2 0 0 8 -12 -12 12 12 0 0 0 0 0 0 0 0 16 16 0 0 0 0 0 0 0 0 44 44 44 0 0 ]
 
-Full eigensystems for forms with trivial character (including unramified quadratic twists)
+Full eigensystems for forms with trivial character (including unramified quadratic twists, up to Galois conjugacy)
 Newform #1 (2.0.84.1-3.1a)
  - Genus character values: [ 1 1 ] (trivial)
  - Dimension: 1
@@ -196,7 +196,7 @@ P101b:	6*sqrt(3) 	= 6*a1 	= [0,6]
 
 First 138 traces: [ 2 0 4 0 0 0 0 8 0 14 0 0 0 0 0 0 0 0 0 0 0 0 -4 -4 0 0 16 0 0 0 0 0 34 24 34 16 0 0 0 -16 -16 0 0 0 0 0 0 0 0 4 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 46 0 0 0 0 0 0 -24 -24 24 24 0 -8 -8 0 0 0 0 56 0 0 0 0 0 0 0 0 0 0 0 0 0 0 68 68 68 0 0 0 0 0 0 -10 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -32 -32 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
 
-Full eigensystems for forms with trivial character (including unramified quadratic twists)
+Full eigensystems for forms with trivial character (including unramified quadratic twists, up to Galois conjugacy)
 Newform #1 (2.0.84.1-4.1a)
  - Genus character values: [ 1 1 ] (trivial)
  - Dimension: 1
@@ -361,7 +361,7 @@ P101b:	-8*sqrt(3) 	= -8*a1 	= [0,-8]
 
 First 138 traces: [ 2 0 -2 0 0 0 0 8 0 2 0 0 0 0 0 0 0 0 0 0 0 0 8 8 0 0 -8 0 0 0 0 0 10 0 10 -2 0 0 0 8 8 0 0 0 0 0 0 0 0 4 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 46 0 0 0 0 0 0 0 0 0 0 0 -8 -8 0 0 0 0 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 -10 -10 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 -8 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
 
-Full eigensystems for forms with trivial character (including unramified quadratic twists)
+Full eigensystems for forms with trivial character (including unramified quadratic twists, up to Galois conjugacy)
 Newform #1 (2.0.84.1-12.1a)
  - Genus character values: [ 1 1 ] (trivial)
  - Dimension: 1

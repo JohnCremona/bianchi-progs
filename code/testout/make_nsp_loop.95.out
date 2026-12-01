@@ -81,7 +81,7 @@ P103b:	(6*a+3)*sqrt(r1) 	= (-3*a1^3+84*a1)/8 	= [0,-3,9,0]
 
 First 257 traces: [ 4 0 0 0 0 16 4 16 -4 4 4 -4 -4 0 0 0 0 20 8 20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 76 36 -32 0 0 0 0 0 0 -16 -16 -4 -16 0 0 0 0 36 36 -4 -4 28 28 36 36 4 -12 -12 -12 -12 0 0 0 0 -4 -4 4 4 0 0 0 0 0 0 0 0 0 0 80 80 80 20 20 20 80 80 80 0 0 0 0 0 0 0 0 0 0 0 0 24 24 0 0 24 24 -20 -8 -20 0 0 0 0 0 0 0 0 0 0 8 0 0 0 0 0 0 0 0 0 0 8 8 8 8 -8 -8 -8 -8 0 0 0 0 0 0 0 0 0 0 16 16 -24 4 64 216 64 -16 -4 0 0 24 24 24 24 24 24 24 24 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 12 12 12 0 0 -64 -16 -64 0 0 0 0 0 0 0 0 -4 0 -76 -36 -4 -44 16 100 16 -76 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 -20 -20 44 44 180 180 180 180 52 52 -20 -20 0 0 0 0 0 0 0 0 0 0 16 4 16 -48 -48 0 0 ]
 
-Full eigensystems for forms with trivial character (including unramified quadratic twists)
+Full eigensystems for forms with trivial character (including unramified quadratic twists, up to Galois conjugacy)
 Newform #1 (2.0.95.1-5.1a)
  - Genus character value: +1 (trivial)
  - Dimension: 2

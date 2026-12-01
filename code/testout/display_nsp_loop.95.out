@@ -86,7 +86,7 @@ P101b:	[4,0,0,-12]
 P103a:	[0,-9,3,0]
 P103b:	[0,-3,9,0]
 
-Full eigensystems for forms with trivial character, including unramified quadratic twists
+Full eigensystems for forms with trivial character, including unramified quadratic twists (up to Galois conjugacy)
 
 Newform #1 (2.0.95.1-5.1a)
  - Genus character value: +1 (trivial)

@@ -130,7 +130,7 @@ P89b:	-6
 P101a:	6
 P101b:	6
 
-Full eigensystems for forms with trivial character, including unramified quadratic twists
+Full eigensystems for forms with trivial character, including unramified quadratic twists (up to Galois conjugacy)
 
 Newform #1 (2.0.20.1-16.1a)
  - Genus character value: +1 (trivial)
@@ -269,7 +269,7 @@ P89b:	-6
 P101a:	6
 P101b:	6
 
-Full eigensystems for forms with trivial character, including unramified quadratic twists
+Full eigensystems for forms with trivial character, including unramified quadratic twists (up to Galois conjugacy)
 
 Newform #1 (2.0.20.1-20.1a)
  - Genus character value: +1 (trivial)
@@ -498,7 +498,7 @@ P89b:	-6
 P101a:	6
 P101b:	6
 
-Full eigensystems for forms with trivial character, including unramified quadratic twists
+Full eigensystems for forms with trivial character, including unramified quadratic twists (up to Galois conjugacy)
 
 Newform #1 (2.0.20.1-40.1a)
  - Genus character value: +1 (trivial)
@@ -664,7 +664,7 @@ P89b:	-6
 P101a:	6
 P101b:	6
 
-Full eigensystems for forms with trivial character, including unramified quadratic twists
+Full eigensystems for forms with trivial character, including unramified quadratic twists (up to Galois conjugacy)
 
 Newform #1 (2.0.20.1-45.2a)
  - Genus character value: +1 (trivial)
@@ -835,7 +835,7 @@ P89b:	15
 P101a:	-18
 P101b:	-18
 
-Full eigensystems for forms with trivial character, including unramified quadratic twists
+Full eigensystems for forms with trivial character, including unramified quadratic twists (up to Galois conjugacy)
 
 Newform #1 (2.0.20.1-50.1a)
  - Genus character value: +1 (trivial)
