@@ -33,9 +33,11 @@ int main ()
     cout << "done."<<endl;
   cout << "Summary of tessellation:\n";
   cout << "Vertices:\n";
-  cout <<  "\t" << Quad::SD.get_alphas().size()<<" principal, "<<Quad::SD.get_sigmas().size()<<" non-principal"<<endl;
+  cout <<  "\t" << Quad::SD.get_alphas().size()<<" principal, "<<Quad::SD.get_sigmas().size()-1<<" non-principal"<<endl;
   cout << "Faces:\n";
-  cout << "\t" << Quad::SD.T_faces.size() << " principal triangles" << endl;
+  int nT = Quad::SD.T_faces.size() + 1;  // +1 for the 'universal' {0,1,oo} triangle
+  if ((d==19)||(d==43)||(d==67)||(d==163)) nT +=2; // 'standard' triangles  {oo,w/2,(w-1)/2} or {oo,w/2,(w+1)/2}
+  cout << "\t" << nT << " principal triangles" << endl;
   cout << "\t" << Quad::SD.U_faces.size() << " singular triangles" << endl;
   cout << "\t" << Quad::SD.Q_faces.size() << " squares" << endl;
   cout << "\t" << Quad::SD.H_faces.size() << " hexagons" << endl;

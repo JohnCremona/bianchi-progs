@@ -171,8 +171,8 @@ public:
 
   // Read from subdir/geodata_d.dat all ASTUQH lines and fill
   // everything needed for homspace computations.  Return 2 if geodata
-  // file exists with all data, 1 if it exists with alpha-sigma data
-  // only, or 0 if it does not exist.
+  // file exists with all data, 0 if it does not exist or exists with
+  // alpha-sigma data only.
 
   // (1) alist, slist, Mlist, a_denoms, a_ind, a_inv, a_flip,
   // edge_pairs_plus, edge_pairs_minus, edge_fours.  If
@@ -184,10 +184,10 @@ public:
 
   int read_geodata(int include_small_denoms=0, string subdir="", int verbose=0)
   {
-    int res = read_alphas_and_sigmas(include_small_denoms, subdir, verbose);
-    if (!res) return 0;
-    res = read_face_data(subdir, verbose);
-    return 1+res;
+    return
+      read_alphas_and_sigmas(include_small_denoms, subdir, verbose)
+      &&
+      read_face_data(subdir, verbose);
   }
 
   // return the invariants of H_1 as a Z-module for either GL2

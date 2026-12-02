@@ -2005,7 +2005,7 @@ int SwanData::read_face_data(string subdir, int verbose)
 {
   T_faces.clear(); U_faces.clear(); Q_faces.clear(); H_faces.clear();
 
-  if (Quad::nunits > 2) // These fields have no face data: geodata file is emptpy
+  if (Quad::nunits > 2) // These fields have no face data: geodata file is empty
     return 1;
   ifstream geodata;
   stringstream ss;
@@ -2015,7 +2015,8 @@ int SwanData::read_face_data(string subdir, int verbose)
   geodata.open(infile.c_str());
   if (!geodata.is_open())
     {
-      cout << "No geodata file " << infile << " exists!" <<endl;
+      if (verbose)
+        cout << "No geodata file " << infile << " exists!" <<endl;
       return 0;
     }
   if (verbose)
