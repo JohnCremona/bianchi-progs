@@ -86,6 +86,12 @@ lf1_periods
 nftmp/*
 out*
 
+# temporary files created by demo program
+demo_output
+geodata_demo
+ns_demo
+nf_demo
+
 # symlink to magma/sorting.m
 magma/*
 

@@ -105,7 +105,6 @@ headers: Q_headers quad_headers swan_headers
 #
 
 sources: ccs headers Makefile.deps
-	chmod a+r *.h *.cc
 
 # This target does not work
 Makefile.deps:

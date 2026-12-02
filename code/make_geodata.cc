@@ -31,9 +31,12 @@ int main ()
   Quad::setup_geometry(geodata_dir, verbose);
   if (verbose)
     cout << "done."<<endl;
-  cout << Quad::SD.get_alphas().size()<<" alphas, "<<Quad::SD.get_sigmas().size()<<" sigmas"<<endl;
-  cout << Quad::SD.T_faces.size() << " principal triangles" << endl;
-  cout << Quad::SD.U_faces.size() << " singular triangles" << endl;
-  cout << Quad::SD.Q_faces.size() << " squares" << endl;
-  cout << Quad::SD.H_faces.size() << " hexagons" << endl;
+  cout << "Summary of tessellation:\n";
+  cout << "Vertices:\n";
+  cout <<  "\t" << Quad::SD.get_alphas().size()<<" principal, "<<Quad::SD.get_sigmas().size()<<" non-principal"<<endl;
+  cout << "Faces:\n";
+  cout << "\t" << Quad::SD.T_faces.size() << " principal triangles" << endl;
+  cout << "\t" << Quad::SD.U_faces.size() << " singular triangles" << endl;
+  cout << "\t" << Quad::SD.Q_faces.size() << " squares" << endl;
+  cout << "\t" << Quad::SD.H_faces.size() << " hexagons" << endl;
 }
