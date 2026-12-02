@@ -7,7 +7,7 @@ Programs for computing Bianchi modular forms (over general imaginary quadratic f
 
 - Swan/ contains a Sage implementation of Swan's algorithm, now
   obsolete except for being able to draw 2D and 3D pictures of
-  fundamental domains; for example, thee the Jupyter notebooks Q17,
+  fundamental domains; for example, see the Jupyter notebooks Q17,
   Q31, Q163 etc.
 
 - a68/ contains my Algol68 code from 1978-1990 including Whitley's code from her 1990 thesis, now obsolete
