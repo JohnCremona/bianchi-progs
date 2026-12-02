@@ -1771,7 +1771,7 @@ void SwanData::make_all_polyhedra(int verbose)
 }
 
 void SwanData::make_all_faces(int verbose)
-{ verbose=1;
+{
   if (!all_faces.empty()) return;
   make_all_polyhedra(verbose); // makes polyhedra (and all sigma and alpha data if necessary)
 

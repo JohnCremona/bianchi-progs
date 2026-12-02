@@ -1123,11 +1123,11 @@ vector<INT> disc_factors_mod_D(const INT& D)
   return ans;
 }
 
-void Quad::setup_geometry(string subdir, int debug)
+void Quad::setup_geometry(string subdir, int verbose)
 {
   if (!geometry_initialised)
     {
-      SD.read_or_create(subdir, debug);
+      SD.read_or_create(subdir, verbose);
       geometry_initialised = 1;
     }
 }
