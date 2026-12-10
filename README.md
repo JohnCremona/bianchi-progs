@@ -22,7 +22,16 @@ To build the C++ code, which has eclib v20261102 as prerequisite (which in turn 
 - run 'make all' (or 'make -j all' for a parallel build)
 - (optional) run 'make check' (or 'make -j check' for parallel checking of several fields in parallel)
 
-For a demo of the code to compute all newspaces and d-dimensional newforms:
+To run the code normally: create directories code/newforms and
+code/newspaces, or make these links to separate data directories.
+These directory names are used by the relevant programs unless
+overridden by the values of the environment variables NF_DIR and
+NSP_DIR (as is done by the make check and demo scripts).
+
+For a demo of the code to compute all newspaces and d-dimensional
+newforms, use the script demo.sh in code/.  This runs 'make all' to
+make sure that the code has been built, so you can edit that to 'make
+-j all' or similar if appropriate.
 
 - run './demo.sh d maxn nap' # with d>0 squarefree
 

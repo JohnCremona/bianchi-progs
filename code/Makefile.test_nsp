@@ -1,8 +1,10 @@
 test_nsp: test_nsp_1 test_nsp_2 test_nsp_3 test_nsp_7 test_nsp_11 test_nsp_19 test_nsp_43 test_nsp_67 test_nsp_163 test_nsp_23 test_nsp_31 test_nsp_47 test_nsp_59 test_nsp_71 test_nsp_79 test_nsp_83 test_nsp_5 test_nsp_14 test_nsp_21 test_nsp_95 test_nsp_17
+	@rmdir $(NSP_DIR)
 	@echo "test_nsp finished"
 
 # test only some fields:
 test_nsp0:  test_nsp_17
+	@rmdir $(NSP_DIR)
 	@echo "test_nsp finished"
 
 test_nsp_1: make_nsp_loop display_nsp_loop

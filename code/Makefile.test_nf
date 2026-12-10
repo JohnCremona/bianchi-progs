@@ -1,4 +1,5 @@
 test_nf: test_nf_1 test_nf_2 test_nf_3 test_nf_7 test_nf_11 test_nf_19 test_nf_43 test_nf_67 test_nf_163 test_nf_23 test_nf_31 test_nf_47 test_nf_59 test_nf_71 test_nf_79 test_nf_83 test_nf_5 test_nf_14 test_nf_21 test_nf_95 test_nf_6 test_nf_10 test_nf_13 test_nf_15 test_nf_17 test_nf_22 test_nf_35 test_nf_39 test_nf_42 test_nf_51 test_nf_55 test_nf_87 test_nf_91
+	@rmdir $(NF_DIR)
 	@echo "test_nf finished"
 
 test_nf_1: makenf_loop makenf nftest nflist nflist_loop dimtabnew moreap moreap1 modularity modularity_modp

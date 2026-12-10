@@ -15,7 +15,7 @@
 # Emacs backup files
 *~
 
-# local Makefile indlude
+# local Makefile include
 Makefile.local
 
 # link to data directory:

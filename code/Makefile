@@ -9,10 +9,17 @@
 
 SCALAR_OPTION ?= 4
 
-include Makefile.local
+# set default values in case Makefile.local does not exist:
+USE_BOOST=0
+ECLIB_BASE=/usr/local
+PARI_BASE=/usr/local
+# read Makefile.local if it exists (with no error if not)
+-include Makefile.local # defines ECLIB_BASE, PARI_BASE, USE_BOOST
 
 INCDIR = $(ECLIB_BASE)/include
 LIBDIR = $(ECLIB_BASE)/lib
+PARI_INCDIR=$(PARI_BASE)/include
+PARI_LIBDIR=$(PARI_BASE)/lib
 
 #  USE_SMATS compiler flag (set/unset in face_relations.h)
 #
