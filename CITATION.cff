@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: "Cremona"
+  given-names: "J E"
+  orcid: "https://orcid.org/0000-0002-7212-0162"
+title: "bianchi-progs"
+version: 20261210
+date-released: 2026-12-10
+url: "https://github.com/JohnCremona/bianchi-progs"
