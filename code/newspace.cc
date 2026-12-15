@@ -2650,41 +2650,119 @@ int Newform::input_from_file(int verb)
   return 1;
 }
 
-void Newspace::output_to_file()
+  // output data for this Newspace (or conjugate) and each Newform
+  // NB the newspace file includes full newform dimension data,
+  // including multiplicities, for forms with trivial character and
+  // also *for C4 fields only at present* for forms with quartic
+  // character.
+void Newspace::output_to_file(int debug)
 {
   ofstream out;
   out.open(filename().c_str());
 
   // Field, level, number of newforms:
-  out << field_label() << " "
-      <<  short_label()  << " "
-      << newforms.size() << endl;
+  out << field_label() << " "  <<  short_label()  << " "  << newforms.size() << endl;
   if (newforms.empty())
     {
       out.close();
       return;
     }
+  if (debug)
+    {
+      cout << "\n------------------------------------" <<endl;
+      cout << "field, level, #homological newforms: " << field_label() << " "  <<  short_label()  << " "  << newforms.size() << endl;
+    }
 
-  int n2r = Quad::class_group_2_rank;
+  // List of homological dimensions:
 
-  // Homological dimensions:
   vector<int> dims = dimensions(0);
   for (auto d: dims) out << " " << d;
   out << endl;
+  if (debug)
+    {
+      cout << "homological dims: ";
+      for (auto d: dims) cout << " " << d;
+      cout << endl;
+    }
+  int n2r = Quad::class_group_2_rank;
+  int nchi = 1<<n2r;
+  int nchi2 = nchi/2; // only used when nchi is even
 
-  // Full dimensions and trivial character flag (for even class number):
+  //  For even class number only:
   if (n2r)
     {
+      //  List of full dimensions (one per homological newform):
       dims = dimensions(1);
       for (auto d: dims)
         out << " " << d;
       out << endl;
+      if (debug)
+        {
+          cout << "full dims: ";
+          for (auto d: dims)
+            cout << " " << d;
+          cout << endl;
+        }
+
+      // List of  trivial character flags:
       for (const auto& f: newforms)
         out << " " << f.triv_char;
       out << endl;
+      if (debug)
+        {
+          cout << "Trivial char? ";
+          for (const auto& f: newforms)
+            cout << " " << f.triv_char;
+          cout << endl;
+        }
+
+      // List of  self-twist discriminants or 0:
+      for (const auto& f: newforms)
+        out << " " << f.CMD;
+      out << endl;
+      if (debug)
+        {
+          cout << "Self twist? ";
+          for (const auto& f: newforms)
+            cout << " " << f.CMD;
+          cout << endl;
+        }
+
+      // List of  newform dimensions with multiplicities:
+      if (debug)
+        {
+          cout << "Newforms dimensions with multiplicities:\n";
+        }
+      for (const auto& f: newforms)
+        {
+          int d = f.dimension(1);
+          int ntw = (f.CMD==0? nchi: nchi2);
+          if (!f.triv_char) ntw*=2;
+          int n = ntw >> f.HFrel->rank();
+          if (debug)
+            {
+              cout << "Full Hecke field degree: " << d << endl;
+              cout << "# twists: " << ntw <<endl;
+              cout << "Multiplicity: " << n <<endl;
+              cout << "Newform dims with multiplicity: ";
+            }
+          // output either nchi or nchi2 copies of d
+          for (int i=0; i<n ; i++)
+            {
+              out << " " << d;
+              if (debug) cout << " " << d;
+            }
+          if (debug)
+            cout <<endl;
+        }
+      out << endl;
+      if (debug)
+        cout <<endl;
     }
 
   out.close();
+  if (debug)
+    cout << "------------------------------------\n" <<endl;
   for (const auto& f: newforms)
     {
       if (is_C4() || f.triv_char)

@@ -424,8 +424,13 @@ public:
 
   // filename for Newspace
   string filename();
+
   // output data for this Newspace (or conjugate) and each Newform
-  void output_to_file();
+  // NB the newspace file includes full newform dimension data,
+  // including multiplicities, for forms with trivial character and
+  // also *for C4 fields only at present* for forms with quartic
+  // character.
+  void output_to_file(int debug=0);
   // Input Newspace data and newform data for each newform. Returns 0 if data missing, else 1.
   int input_from_file(const Qideal& level, int verb=0);
 

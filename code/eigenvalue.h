@@ -17,7 +17,7 @@ class FieldMQElement;   // a FieldElement a and an index i into FieldMQExt repre
 // by an unsigned int between 0 and 2^r-1; if the i'th bit is b_i then
 // the element is the product of those gens whose index i has b_i=1.
 
-// In the application, F is totally real and the extensions is either
+// In the application, F is totally real and the extension is either
 // also t.r. (with real_flag=1) or totally complex (with real_flag=0),
 // in which case r is at least 1 and the first gen is -1.
 
