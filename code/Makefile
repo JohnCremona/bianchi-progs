@@ -83,7 +83,7 @@ ccs: ccs0 ccs1 ccs2 ccs3 ccs4 ccs5 ccs6 ccs7 ccs8
 ccs0: intprocs.cc quads.cc mat22.cc fieldinfo.cc cusp.cc homtest.cc hecketest.cc newhecke.cc
 ccs1: lf1.cc looper.cc looptest.cc geometry.cc basechange.cc make_nsp.cc display_nsp.cc newspace.cc list_nsp.cc eigenvalue.cc
 ccs2: P1N.cc newforms.cc oldforms.cc homspace.cc edge_relations.cc face_relations.cc hecke.cc
-ccs3: lf1_periods.cc makenf.cc pmanin.cc tquads.cc tratquad.cc dimtable.cc dimtabeis.cc dimtabnew.cc dimtabtwist.cc dimtable_all.cc
+ccs3: lf1_periods.cc makenf.cc pmanin.cc tquads.cc tratquad.cc dimtable.cc dimtabeis.cc dimtabnew.cc dimtabtwist.cc dimtable_all.cc dimnewsplit.cc
 ccs4: nftest.cc nflist.cc moreap.cc moreap1.cc moreap_loop.cc modularity.cc modularity_modp.cc
 ccs5: qideal.cc qidloop.cc primes.cc qidltest.cc qidl_labels.cc
 ccs6: hecketest_modp.cc newhecke_modp.cc dimtable_modp.cc makenf_modp.cc nflist_modp.cc rewrite_eigs.cc
@@ -291,6 +291,9 @@ dimtabeis: dimtabeis.o $(OBJS)
 
 dimtabnew: dimtabnew.o $(OBJS)
 	$(CC) -o dimtabnew dimtabnew.o $(OBJS) $(LFLAGS)
+
+dimnewsplit: dimnewsplit.o $(OBJS)
+	$(CC) -o dimnewsplit dimnewsplit.o $(OBJS) $(LFLAGS)
 
 dimtabtwist: dimtabtwist.o $(OBJS)
 	$(CC) -o dimtabtwist dimtabtwist.o $(OBJS) $(LFLAGS)

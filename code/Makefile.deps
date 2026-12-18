@@ -11,6 +11,11 @@ compare_dim1_nf.o: compare_dim1_nf.cc newspace.h homspace.h cusp.h \
 # cusp.cc
 cusp.o: cusp.cc cusp.h mat22.h ratquads.h quads.h intprocs.h eclib.h \
  primes.h qideal.h
+# dimnewsplit.cc
+dimnewsplit.o: dimnewsplit.cc qidloop.h qideal.h quads.h intprocs.h \
+ eclib.h newforms.h ratquads.h oldforms.h primes.h homspace.h cusp.h \
+ mat22.h face_relations.h edge_relations.h geometry.h P1N.h swan.h \
+ swan_utils.h looper.h hecke.h
 # dimtabeis.cc
 dimtabeis.o: dimtabeis.cc qidloop.h qideal.h quads.h intprocs.h eclib.h \
  homspace.h cusp.h mat22.h ratquads.h primes.h face_relations.h \

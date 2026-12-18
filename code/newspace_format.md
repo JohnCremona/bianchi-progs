@@ -8,13 +8,17 @@ Newspace data file for each level
 
 - in file newspaces/<field-label>/<level-label>:
 
-- Up to 4 lines if n2r>0 or 2 lines if n2r==0 (odd class number). If
-  n=0 on line 1, just 1 line, else 2 or 4 lines.
+- 1 or 6 lines if n2r>0; 1 or 2 lines if n2r==0 (odd class number).
+  If n=0 on line 1, just 1 line, else 2 or 6 lines.
 
 - field-label level-label n (number of homological newforms)
 - list of n dimensions (degrees of principal Hecke fields)
-- (if n2r>0) list of n full dimensions (degrees of full Hecke fields)
-- (if n2r>0) list of n trivial-character flags
+- if n2r>0:
+  - list of n full dimensions (degrees of full Hecke fields)
+  - list of n trivial-character flags
+  - list of n self-twist dicriminants (or 0)
+  - list of trivial character newform dims with multiplicity
+    (for C4 fields, includes dims of quartic character newforms)
 
 Newform data file for each homological newform
 ----------------------------------------------

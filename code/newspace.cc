@@ -116,6 +116,7 @@ Newform::Newform(Newspace* x, int ind, const ZZX& f, int verbose)
   else
     {
       string var = codeletter(index-1);
+      Qmat bcMi; // not used (inverse of bcM)
       F0 = new Field(A, bcMi, bcM, var, verbose>1);
       int canonical = (d<=POLREDABS_DEGREE_UPPER_BOUND);
       if (verbose)
@@ -131,6 +132,7 @@ Newform::Newform(Newspace* x, int ind, const ZZX& f, int verbose)
         }
       F = new Field();
       Fiso = F0->reduction_isomorphism(var, *F, canonical);
+      bcM = Fiso.matrix()*bcM;
       if (Fiso.is_nontrivial() && verbose)
         {
           cout << "[replacing original Hecke field with polynomial " << ::str(F0->poly())
@@ -237,19 +239,18 @@ string Newform::long_conj_label() const
 }
 
 // eigenvalue of a general principal operator:
+vec Newform::applyop(const matop& T) const
+{
+  return nsp->H1->applyop(T, key_symbol, projcoord);
+}
+
 FieldElement Newform::eig(const matop& T) const
 {
-  nsp->H1->projcoord = projcoord;
-  vec_m apv = to_vec_m(nsp->H1->applyop(T, key_symbol, 1)); // 1: proj to S using projcoord
+  vec v = applyop(T);
   if (d==1)
-    {
-      return FieldElement(*F0, bigrational(apv[1], Sdenom));
-    }
+    return (*F0)(bigrational(to_ZZ(v[1]),Sdenom));
   else
-    {
-      FieldElement a(*F0, bcM * Qvec(apv, Sdenom));
-      return Fiso(a);
-    }
+    return (*F)(bcM*Qvec(to_vec_m(v), Sdenom));
 }
 
 // eigenvalue of AutoHeckeOp(P):
@@ -840,7 +841,8 @@ int Newspace::valid_splitting_combo(const vector<Quadprime>& Plist, const vector
 void Newspace::find_T(int maxnp, int maxc, int triv_char_only)
 {
   split_ok = 0;
-  vector<Quadprime> Plist = make_goodprimes1(N, maxnp, 1); // only_one_conj=1
+  // vector<Quadprime> Plist = make_goodprimes1(N, maxnp, 1, 2); // only_one_conj, only P in square classes
+  vector<Quadprime> Plist = make_goodprimes1(N, maxnp, 1, 0); // only_one_conj, all good P
   vector<matop> TPlist(maxnp);
   std::transform(Plist.begin(), Plist.end(), TPlist.begin(),
                  [this](Quadprime P){return AutoHeckeOp(P,N);});
@@ -1477,8 +1479,6 @@ void Newform::compute_eigs_triv_char(int ntp, int verbose)
           cout << "Before, genus_classes_nonzero = " << genus_classes_nonzero <<endl;
           cout << "Before, genus_class_ideals = " << genus_class_ideals <<endl;
           cout << "Before, genus_class_aP = " << genus_class_aP <<endl;
-          for (auto gc_aP: genus_class_aP)
-            cout << gc_aP.str() <<endl;
         }
       genus_classes_nonzero.resize(2*oldsize);
       genus_class_ideals.resize(2*oldsize);
@@ -2819,7 +2819,7 @@ int Newspace::input_from_file(const Qideal& level, int verb)
       // read trivial character flags
       fdata >> triv_char_flags;
       if (verb>1)
-        cout << "-> trivial characater flags: " << triv_char_flags <<endl;
+        cout << "-> trivial character flags: " << triv_char_flags <<endl;
     }
 
   int C4 = is_C4();

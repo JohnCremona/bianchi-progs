@@ -54,16 +54,22 @@ public:
   scalar h1cdenom() const {return denom3;}
   scalar h1hmod() const {return hmod;}
 
+  int cdindex(const Quad& c, const Quad& d, int type=0);
   vec chaincd(const Quad& c, const Quad& d, int type=0, int proj=0);
+  vec chaincd(const Quad& c, const Quad& d, int type, mat projmat);
   vec chain(const Quad& a, const Quad& b, int proj=0, const Quad& c=Quad::zero, const Quad& d=Quad::one);
-  vec chain(const RatQuad& r, int proj=0, const Quad& c=Quad::zero, const Quad& d=Quad::one)
-  {return chain(r.num(), r.den(), proj, c, d);}
+  vec chain(const Quad& a, const Quad& b, mat projmat, const Quad& c=Quad::zero, const Quad& d=Quad::one);
+  vec chain(const RatQuad& r, int proj=0, const Quad& c=Quad::zero, const Quad& d=Quad::one);
+  vec chain(const RatQuad& r, mat projmat, const Quad& c=Quad::zero, const Quad& d=Quad::one);
   vec chain(const RatQuad& alpha, const RatQuad& beta, int proj=0);
-  vec chain(const modsym& m, int proj=0)
-  {return chain(m.alpha(), m.beta(), proj);}
+  vec chain(const RatQuad& alpha, const RatQuad& beta, mat projmat);
+  vec chain(const modsym& m, int proj=0);
+  vec chain(const modsym& m, mat projmat);
 
-  vec applyop(const matop& T, const RatQuad& m, int proj=0);
+  vec applyop(const matop& T, const RatQuad& alpha, int proj=0);
+  vec applyop(const matop& T, const RatQuad& alpha, mat projmat);
   vec applyop(const matop& T, const modsym& m, int proj=0);
+  vec applyop(const matop& T, const modsym& m, mat projmat);
 
   mat calcop(const matop& T, int cuspidal=0, int dual=1, int display=0);
   ZZX charpoly(const matop& T, int cuspidal=0);

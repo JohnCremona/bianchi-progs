@@ -51,9 +51,8 @@ private:
   ZZ Sdenom;  // absolute denominator of S
   mat projcoord; // used to computed eigenvalues of any operator
   modsym key_symbol; // nsp->H1->freemods[pivots(S)[1] -1]
-  Qmat bcM, bcMi;
-  // To construct a field element from v = Qvec(c,d), use
-  // bcM*Qvec(c,d).
+  Qmat bcM;
+  // To construct an eigenvalue in F from a Qvec v, use (*F)(bcM*v)
 
   vector<int> epsvec;  // list of unramified quadratic character values (+1,-1) on S
   int triv_char;  // 1 iff all epsvec values are +1, else 0
@@ -160,6 +159,7 @@ public:
   // Functions for computing eigenvalues of principal operators:
 
   // eigenvalue of a general principal operator:
+  vec applyop(const matop& T) const;
   FieldElement eig(const matop& T) const;
   // eigenvalue of AutoHeckeOp(P):
   FieldElement ap(const Quadprime& P) const;

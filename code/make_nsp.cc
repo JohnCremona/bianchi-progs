@@ -8,7 +8,12 @@
 #include "homspace.h"
 #include "newspace.h"
 
+// bound on prime norms when initialising the field
 #define MAXPRIME 10000
+
+// bound on number of Hecke ops and max coefficient for random linear combinations used to split off newforms
+#define MAXNSPLIT 10
+#define MAXCSPLIT 1
 
 // switch on//off different formats for eigenvalue display
 
@@ -103,14 +108,15 @@ int main()
       // The Newspace constructor looks for a suitable splitting
       // operator which is a linear combination of up to maxnp prime
       // Hecke operators with coefficients up to maxc:
-      int maxnp = 7, maxc = 2;
+      int maxnp = MAXNSPLIT, maxc = MAXCSPLIT;
       Newspace NS(H1, maxnp, maxc, !C4, verbose); // trivial char only unless C4
       if (!NS.ok())
         {
           cout << "Failed to find a splitting operator using linear combnations of " << maxnp
                << " operators with coefficients up to" << maxc
                << endl;
-          continue; // to next level
+          break;
+          //continue; // to next level but if one level fails its multiples will
         }
       int nnf = NS.nforms();
       if (verbose && nnf)

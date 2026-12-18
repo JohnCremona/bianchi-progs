@@ -251,37 +251,47 @@ int homspace::check_conjugate(int verb)
     }
 }
 
-//#define DEBUG_CHAIN
+int homspace::cdindex(const Quad& c, const Quad& d, int type)
+{
+  return ER.coords(P1.index(c,d), type);
+}
 
 vec homspace::chaincd(const Quad& c, const Quad& d, int type, int proj)
 {
-  int ind = P1.index(c,d);
-  int i= ER.coords(ind, type);
-#ifdef DEBUG_CHAIN
-  cout<<"Symbol ("<<c<<":"<<d<<") has index "<<ind<<" plus offset "<< ER.offset(type) <<" = "<<ind+ER.offset(type)
-       <<", giving coordindex "<<i;
-#endif
-  if (i)
-    {
-      vec ans = reduce_mod_p(scalar(sign(i)) * (proj? projcoord.row(abs(i)) : coords(abs(i))), hmod);
-#ifdef DEBUG_CHAIN
-      cout << ": coordinate vector "<<ans<<endl;
-#endif
-      return ans;
-    }
-  else
-    return vec((proj? projcoord.ncols(): dimension)); // zero vector
+  if (proj)
+    return chaincd(c,d,type,projcoord);
+  int i = cdindex(c,d, type);
+  return (i?
+          reduce_mod_p(scalar(sign(i)) * coords(abs(i)), hmod)
+          :
+          vec(dimension));  // zero vector
 }
-#undef DEBUG_CHAIN
+
+vec homspace::chaincd(const Quad& c, const Quad& d, int type, mat projmat)
+{
+  int i = cdindex(c,d, type);
+  return (i?
+          reduce_mod_p(scalar(sign(i)) * projmat.row(abs(i)), hmod)
+          :
+          vec(projmat.ncols())); // zero vector
+}
+
+//#define DEBUG_CHAIN
 
 vec homspace::chain(const RatQuad& alpha, const RatQuad& beta, int proj)
+{
+  return reduce_mod_p(chain(beta, proj) - chain(alpha, proj),hmod);
+}
+
+vec homspace::chain(const RatQuad& alpha, const RatQuad& beta, mat projmat)
+{
+  return reduce_mod_p(chain(beta, projmat) - chain(alpha, projmat), hmod);
+}
+
 // Instead of just {return chain(beta, proj) - chain(alpha, proj);},
 // we could apply a version of "Karim's trick" when either alpha or
 // beta is principal.  But experiment showed that this is actually a
 // bit slower.
-{
-  return reduce_mod_p(chain(beta, proj) - chain(alpha, proj),hmod);
-}
 #if(0)
 {
   if (alpha.is_principal())
@@ -310,10 +320,23 @@ vec homspace::chain(const RatQuad& alpha, const RatQuad& beta, int proj)
 }
 #endif
 
+vec homspace::chain(const RatQuad& r, mat projmat, const Quad& c, const Quad& d)
+{
+  return chain(r.num(), r.den(), projmat, c, d);
+}
+
+vec homspace::chain(const RatQuad& r, int proj, const Quad& c, const Quad& d)
+{
+  return chain(r.num(), r.den(), proj, c, d);
+}
+
 vec homspace::chain(const Quad& aa, const Quad& bb, int proj, const Quad& cc, const Quad& dd)
 {
+  if (proj)
+    return chain(aa,bb, projcoord, cc, dd);
+
   Quad e, a(aa), b(bb), c(cc), d(dd), q, f;
-  vec ans = chaincd(c,d,0,proj); // this is the path {0,oo} when (c:d)=(0:1) (the default)
+  vec ans = chaincd(c,d,0); // this is the path {0,oo} when (c:d)=(0:1) (the default)
   int t=0, u;
 #ifdef DEBUG_CHAIN
   //   if (!Quad::is_Euclidean)
@@ -332,7 +355,7 @@ vec homspace::chain(const Quad& aa, const Quad& bb, int proj, const Quad& cc, co
            cout<<" STEP (t="<<t<<", t'="<<u<<", (c:d)_t'=("<<c<<":"<<d<<")_"<<u<<" = "<< modsym(lift_to_SL2(N,c,d),u)<<") TO "<<RatQuad(a,b,1) << endl;
 #endif
            // Look up this symbol, convert to a vector w.r.t. homology basis
-           ans = reduce_mod_p(ans + chaincd(c, d, u, proj), hmod);
+           ans = reduce_mod_p(ans + chaincd(c, d, u), hmod);
 #ifdef DEBUG_CHAIN
            cout<<" partial coordinate vector = "<<ans<<endl;
 #endif
@@ -342,7 +365,7 @@ vec homspace::chain(const Quad& aa, const Quad& bb, int proj, const Quad& cc, co
             // finish off by subtracting M{sigma[|t|],oo} where M has
             // second row (c,d). [See Lingham's thesis, p.77]
          {
-           ans = reduce_mod_p(ans - chaincd(c, d, t, proj), hmod);
+           ans = reduce_mod_p(ans - chaincd(c, d, t), hmod);
 #ifdef DEBUG_CHAIN
            cout<<" full coordinate vector = "<<ans<<endl;
 #endif
@@ -357,21 +380,100 @@ vec homspace::chain(const Quad& aa, const Quad& bb, int proj, const Quad& cc, co
    return ans;
 }
 
+vec homspace::chain(const Quad& aa, const Quad& bb, mat projmat, const Quad& cc, const Quad& dd)
+{
+  Quad e, a(aa), b(bb), c(cc), d(dd), q, f;
+  vec ans = chaincd(c,d,0,projmat); // this is the path {0,oo} when (c:d)=(0:1) (the default)
+  int t=0, u;
+#ifdef DEBUG_CHAIN
+  //   if (!Quad::is_Euclidean)
+  cout<<" INIT (c:d)_0=("<<c<<":"<<d<<")_0 = "<< modsym(lift_to_SL2(N,c,d),0)<<") AT "<< RatQuad(a,b,1) << endl;
+#endif
+  while (!b.is_zero())
+     {
+       Quad::SD.pseudo_euclidean_step(a,b, t, c,d);
+       //c = N.reduce(c); d = N.reduce(d); // reduce modulo the level
+
+       // either t>=0 and we have a standard edge:
+       if (t>=0)
+         {
+           u = Quad::SD.a_inv[t];
+#ifdef DEBUG_CHAIN
+           cout<<" STEP (t="<<t<<", t'="<<u<<", (c:d)_t'=("<<c<<":"<<d<<")_"<<u<<" = "<< modsym(lift_to_SL2(N,c,d),u)<<") TO "<<RatQuad(a,b,1) << endl;
+#endif
+           // Look up this symbol, convert to a vector w.r.t. homology basis
+           ans = reduce_mod_p(ans + chaincd(c, d, u, projmat), hmod);
+#ifdef DEBUG_CHAIN
+           cout<<" partial coordinate vector = "<<ans<<endl;
+#endif
+         }
+       else // t<0 means that the last step took us to sigma[|t|] via
+            // a translation only.  We will not reach b=0; instead we
+            // finish off by subtracting M{sigma[|t|],oo} where M has
+            // second row (c,d). [See Lingham's thesis, p.77]
+         {
+           ans = reduce_mod_p(ans - chaincd(c, d, t, projmat), hmod);
+#ifdef DEBUG_CHAIN
+           cout<<" full coordinate vector = "<<ans<<endl;
+#endif
+           return ans;
+         }
+     }
+
+   // We get here when b=0, so no singular edge was used
+#ifdef DEBUG_CHAIN
+   cout<<" full coordinate vector = "<<ans<<endl;
+#endif
+   return ans;
+}
+
+vec homspace::chain(const modsym& m, mat projmat)
+{
+  return chain(m.alpha(), m.beta(), projmat);
+}
+
+vec homspace::chain(const modsym& m, int proj)
+{
+  return chain(m.alpha(), m.beta(), proj);
+}
+
 vec homspace::applyop(const matop& T, const RatQuad& alpha, int proj)
-{ vec ans(dimension);
-  if (proj) ans.init(projcoord.ncols());
+{
+  if (proj)
+    return applyop(T, alpha, projcoord);
+  vec ans(dimension);
   std::for_each(T.mats.begin(), T.mats.end(),
                 [this, alpha, proj, &ans] (const mat22& M)
-                {ans = reduce_mod_p(ans + chain(M(alpha), proj), hmod);});
+                {ans = reduce_mod_p(ans + chain(M(alpha)), hmod);});
+  return ans;
+}
+
+vec homspace::applyop(const matop& T, const RatQuad& alpha, mat projmat)
+{
+  vec ans(projmat.ncols());
+  std::for_each(T.mats.begin(), T.mats.end(),
+                [this, alpha, projmat, &ans] (const mat22& M)
+                {ans = reduce_mod_p(ans + chain(M(alpha), projmat), hmod);});
   return ans;
 }
 
 vec homspace::applyop(const matop& T, const modsym& m, int proj)
-{ vec ans(dimension);
-  if (proj) ans.init(projcoord.ncols());
+{
+  if (proj)
+    return applyop(T, m, projcoord);
+  vec ans(dimension);
   std::for_each(T.mats.begin(), T.mats.end(),
                 [this, m, proj, &ans] (const mat22& M)
-                {ans = reduce_mod_p(ans + chain(M(m.alpha()), M(m.beta()), proj), hmod);});
+                {ans = reduce_mod_p(ans + chain(M(m.alpha()), M(m.beta())), hmod);});
+  return ans;
+}
+
+vec homspace::applyop(const matop& T, const modsym& m, mat projmat)
+{
+  vec ans(projmat.ncols());
+  std::for_each(T.mats.begin(), T.mats.end(),
+                [this, m, projmat, &ans] (const mat22& M)
+                {ans = reduce_mod_p(ans + chain(M(m.alpha()), M(m.beta()), projmat), hmod);});
   return ans;
 }
 
