@@ -160,6 +160,7 @@ public:
 
   // eigenvalue of a general principal operator:
   vec applyop(const matop& T) const;
+  FieldElement eig(const vec& v) const;
   FieldElement eig(const matop& T) const;
   // eigenvalue of AutoHeckeOp(P):
   FieldElement ap(const Quadprime& P) const;
@@ -202,7 +203,7 @@ public:
   // Output basis for the Homological Hecke field and character
   // If class number even, also output multiplicative basis for the full Hecke field
   // Optionally aP, AL, princ eigs and traces. For aP code see display_aP()
-  void display(int aP=0, int AL=0, int principal_eigs=0, int traces=0) const;
+  void display(int aPformat=0, int AL=0, int principal_eigs=0, int traces=0) const;
 
   // One-line string of newform data
   string one_line() const;
@@ -218,7 +219,7 @@ public:
 
   // - if coords (aP&4), output eigs as integral vectors of
   // - coordinates w.r.t. integral basis
-  void display_aP(int aP) const;
+  void display_aP(int aPformat) const;
 
   // Display AL eigenvalues (trivial char or C4 fields)
   void display_AL() const;
@@ -392,7 +393,7 @@ public:
     else return std::count_if(newforms.begin(), newforms.end(),
                               [](const Newform& f){return f.is_char_trivial();});
   }
-  Qideal level() const {return N;}
+  const Qideal& level() const {return N;}
   string short_label();
   string long_label();
   string conj_label() const;

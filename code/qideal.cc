@@ -1142,7 +1142,7 @@ Qideal class_representative(Qideal I)
 }
 
 // return the ideal J in Quad::class_group for which I*J = <g> is principal and set g
-Qideal class_anti_representative(Qideal I, Quad& g)
+Qideal class_anti_representative(const Qideal& I, Quad& g)
 {
   return *std::find_if(Quad::class_group.begin(), Quad::class_group.end(),
                        [I, &g] ( const Qideal& J) {return (I*J).is_principal(g);});

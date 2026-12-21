@@ -58,13 +58,13 @@ int main ()
      // We don't use the main Newspace constructor which reads all the
      // data from file including all the aP
      auto dims = input_dims_from_file(N, debug);
-     int n = dims.size();
+     int ndims = dims.size();
      int newdim = std::reduce(dims.begin(), dims.end(),0);
 
      cout <<  d << "\t2\t";   // field and weight
      cout << level_label<<"\t";  // level
      cout << newdim << "\t\t";
-     cout << n << "\t\t";
+     cout << ndims << "\t\t";
      // cout << dims << "\t";
      vec_out(cout, dims, "", "");
      cout << endl;

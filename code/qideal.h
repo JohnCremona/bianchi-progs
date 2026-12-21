@@ -238,7 +238,7 @@ inline int find_ideal_class(const Qideal& I) {return find_ideal_class(I, Quad::c
 // return the equivalent ideal in Quad::class_group
 Qideal class_representative(Qideal I);
 // return the ideal J in Quad::class_group for which I*J = <g> is principal and set g
-Qideal class_anti_representative(Qideal I, Quad& g);
+Qideal class_anti_representative(const Qideal& I, Quad& g);
 
 // An AB-matrix with given first column
 mat22 AB_matrix(const Quad& a, const Quad& c);

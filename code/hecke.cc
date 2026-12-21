@@ -166,7 +166,7 @@ vector<mat22> HeckeP(Quadprime& P)
 // N(P)+1 matrices representing T(A,A)*T(P) when the class [P] is
 // square with A^2*P principal, A coprime to N.
 
-vector<mat22> HeckeP_Chi(Quadprime& P, Qideal& A, Qideal& N)
+vector<mat22> HeckeP_Chi(Quadprime& P, const Qideal& A, Qideal& N)
 {
 #ifdef DEBUG_HECKE
   cout<<"In HeckeP_Chi("<<P<<","<<A<<"), level "<<N<<endl;

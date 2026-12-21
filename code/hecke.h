@@ -74,7 +74,7 @@ mat22 AtkinLehnerQ(const Quadprime& Q, const Qideal& N);
 
 // T(A,A)T(P,N) where [P] is square, A^2*Pprincipal, P prime and A
 // coprime to N
-vector<mat22> HeckeP_Chi(Quadprime& P, Qideal&A, Qideal& N);
+vector<mat22> HeckeP_Chi(Quadprime& P, const Qideal&A, Qideal& N);
 
 // T(A,A)T(PQ, N) for P,Q distinct primes not dividing N with [PQ]
 // square, A coprime to N with A^2PQ principal

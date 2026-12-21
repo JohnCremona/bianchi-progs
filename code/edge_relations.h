@@ -40,7 +40,7 @@ protected:
   int n_alphas, n_sigmas;
   int nsymb, ngens;
   vector<int> coordindex, gens;
-  mat22 M_alpha(int j) const {return Quad::SD.Mlist[j];}
+  static mat22 M_alpha(int j) {return Quad::SD.Mlist[j];}
 
 private:
   void edge_relations_1();    // basic edge relations for alpha = 0

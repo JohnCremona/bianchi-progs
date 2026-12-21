@@ -1475,7 +1475,6 @@ int SwanData::read_alphas_and_sigmas(int include_small_denoms, string subdir, in
       if (verbose)
         cout << "Constructing alphas and sigmas of denominator 1,2,3..."<<endl;
       int d = Quad::d;
-      int d8 = d%8, d12 = d%12;
 
       // sigmas of denom 2 and 3
 
@@ -1483,6 +1482,7 @@ int SwanData::read_alphas_and_sigmas(int include_small_denoms, string subdir, in
         {
           // sigmas of denom 2 (if any)
 
+          int d8 = d%8;
           switch (d8) {
           case 1: case 5:
             process_sigma_orbit(1+w,two);
@@ -1502,6 +1502,7 @@ int SwanData::read_alphas_and_sigmas(int include_small_denoms, string subdir, in
 
           if (!(d==5 || d==6 || d==23 || d==15))
             {
+              int d12 = d%12;
               switch (d12) {
               case 2: case 5:
                 process_sigma_orbit(1+w,three);
@@ -1526,6 +1527,7 @@ int SwanData::read_alphas_and_sigmas(int include_small_denoms, string subdir, in
 
       // alphas of denom 2 (if any)
 
+      int d8 = d%8;
       switch (d8) {
       case 1: case 5:
         process_alpha_orbit(two, w, w, verbose);
@@ -1544,7 +1546,8 @@ int SwanData::read_alphas_and_sigmas(int include_small_denoms, string subdir, in
 
       if (!( (d==5 || d==6 || d==15 || d==19 || d==23) ))
         {
-          switch (d%12) {
+          int d12 = d%12;
+          switch (d12) {
           case 1: case 10:
             process_alpha_orbit(three, w, w, verbose);       // w^2=-1 (mod 3)
             process_alpha_orbit(three, 1+w, 1-w, verbose);   // (1+w)(1-w)=-1 (mod 3)

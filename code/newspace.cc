@@ -133,6 +133,7 @@ Newform::Newform(Newspace* x, int ind, const ZZX& f, int verbose)
       F = new Field();
       Fiso = F0->reduction_isomorphism(var, *F, canonical);
       bcM = Fiso.matrix()*bcM;
+      // cerr << "bcM = " << bcM << endl;
       if (Fiso.is_nontrivial() && verbose)
         {
           cout << "[replacing original Hecke field with polynomial " << ::str(F0->poly())
@@ -244,14 +245,18 @@ vec Newform::applyop(const matop& T) const
   return nsp->H1->applyop(T, key_symbol, projcoord);
 }
 
-FieldElement Newform::eig(const matop& T) const
+FieldElement Newform::eig(const vec& v) const
 {
-  vec v = applyop(T);
-  if (d==1)
+ if (d==1)
     return (*F0)(bigrational(to_ZZ(v[1]),Sdenom));
   else
     return (*F)(bcM*Qvec(to_vec_m(v), Sdenom));
 }
+
+FieldElement Newform::eig(const matop& T) const
+{
+  return eig(applyop(T));
+ }
 
 // eigenvalue of AutoHeckeOp(P):
 FieldElement Newform::ap(const Quadprime& P) const
@@ -1018,10 +1023,12 @@ void Newform::store_aP_data()
   std::transform(aPmap_abs.begin(), aPmap_abs.end(), aplist.begin(),
                  [](const auto& pap){return pap.second;});
   HO.LLL_reduce(aplist);
-  if (verbose) cout << "done." << endl;
+  if (verbose)
+    cout << "done.\n"
+         << "computing and storing reduced integral coords of aP..." << flush;;
 
   // Second pass: compute and store integral coords in reduced Hecke order:
-  if (verbose) cout << "computing and storing reduced integral coords of aP..." << flush;
+
   for (auto x : aPmap_abs)
     aPmap_int_coords[x.first] = HO.integral_coords(x.second);
 
@@ -1980,17 +1987,17 @@ void Newform::display(int aP, int AL, int principal_eigs, int traces) const
 
 // Display aP data (trivial char or C4 fields)
 //#define CHECK_TRACES
-void Newform::display_aP(int aP) const
+void Newform::display_aP(int aPformat) const
 {
   if (aPmap.empty())
     {
       cout << "No aP known" << endl;
       return;
     }
-  if (aP==0) // no format sepcified!
+  if (aPformat==0) // no format specified!
     return;
 
-  int aPrel = aP&1, aPabs = aP&2, aPcoords = aP&4;
+  int aPrel = aPformat&1, aPabs = aPformat&2, aPcoords = aPformat&4;
   ZZ ind = (d==1? ZZ(1) : HO.get_order_index());
   int is_eqn_order = HO.is_equation_order(); // not just index=1: basis must be standard
 
@@ -2126,7 +2133,7 @@ vector<FieldElement> Newform::aPlist() const
 {
   vector<FieldElement> aP(aPmap_abs.size());
   std::transform( aPmap_abs.begin(), aPmap_abs.end(), aP.begin(),
-                  [](auto&  x){return x.second;} );
+                  [](const auto&  x){return x.second;} );
   return aP;
 }
 
@@ -2135,7 +2142,7 @@ vector<int> Newform::eQlist() const
 {
   vector<int> aQ(eQmap.size());
   std::transform( eQmap.begin(), eQmap.end(), aQ.begin(),
-                  [](auto&  x){return x.second;} );
+                  [](const auto&  x){return x.second;} );
   return aQ;
 }
 
@@ -2511,11 +2518,12 @@ int Newform::input_from_file(int verb)
           abs_emb = FieldIso(*F, *HFabs);
           fdata >> abs_emb; // just reads the matrix
           if (verb>1)
-            cout << "--> Embedding into absolute field: " << abs_emb << endl;
+            {
+              cout << "--> Embedding into absolute field: " << abs_emb << endl;
 
-          // Images of sqrt gens in HFabs:
-          if (verb>1)
-            cout << "--> # sqrt generators =  " << HFrel_rk << endl;
+              // Images of sqrt gens in HFabs:
+              cout << "--> # sqrt generators =  " << HFrel_rk << endl;
+            }
           im_gens.resize(HFrel_rk, FieldElement(*HFabs));
           for (auto& g: im_gens)
             fdata >> g;
@@ -2685,12 +2693,13 @@ void Newspace::output_to_file(int debug)
       cout << endl;
     }
   int n2r = Quad::class_group_2_rank;
-  int nchi = 1<<n2r;
-  int nchi2 = nchi/2; // only used when nchi is even
 
   //  For even class number only:
   if (n2r)
     {
+      int nchi = 1<<n2r;
+      int nchi2 = nchi/2; // only used when nchi is even
+
       //  List of full dimensions (one per homological newform):
       dims = dimensions(1);
       for (auto d: dims)
@@ -2726,11 +2735,7 @@ void Newspace::output_to_file(int debug)
           for (const auto& f: newforms)
             cout << " " << f.CMD;
           cout << endl;
-        }
-
       // List of  newform dimensions with multiplicities:
-      if (debug)
-        {
           cout << "Newforms dimensions with multiplicities:\n";
         }
       for (const auto& f: newforms)
@@ -2897,14 +2902,14 @@ void Newspace::add_unram_quadratic_twists()
 // NB This is not const, since unramified quadratic twists share
 // Hecke field pointers but we want to output them with different
 // field variable names to match their labels.
-void Newspace::display_newforms(int aP, int AL, int principal_eigs, int traces, int triv_char_only)
+void Newspace::display_newforms(int aPformat, int AL, int principal_eigs, int traces, int triv_char_only)
 {
   for ( auto& nf : newforms)
     {
       if ((!triv_char_only) || nf.triv_char)
         {
           nf.set_vars();
-          nf.display(aP, AL, principal_eigs, traces);
+          nf.display(aPformat, AL, principal_eigs, traces);
           cout<<endl;
         }
     }
@@ -3000,18 +3005,12 @@ void Newform::conjugate(int debug)
   N = nsp->N;
 
   if (debug)
-    cout << "Conjugating data for Newform " << index << " at conjugate) level " << N << endl;
-
-  // Conjugate AL eigs:
-
-  if (debug)
     {
+      cout << "Conjugating data for Newform " << index << " at conjugate) level " << N << endl;
       cout << "Before conjugation, bad primes: " << nsp->badprimes << endl;
       cout << "AL eigenvaluesL\n";
       for (auto QeQ: eQmap)
-        {
           cout<<QeQ.first<<": "<<QeQ.second<<endl;
-        }
     }
 
   map<Quadprime, int> eQmap_conj;
@@ -3024,9 +3023,7 @@ void Newform::conjugate(int debug)
       cout << "After conjugation, bad primes: " << nsp->badprimes << endl;
       cout << "AL eigenvaluesL\n";
       for (auto QeQ: eQmap)
-        {
-          cout<<QeQ.first<<": "<<QeQ.second<<endl;
-        }
+        cout<<QeQ.first<<": "<<QeQ.second<<endl;
       cout << "Conjugate eQ values:  " << eQlist() << endl;
     }
 
@@ -3088,31 +3085,31 @@ void Newform::conjugate(int debug)
 
 int compare_dim1_newforms(const newform& f, const Newform& F, int verbose)
 {
-  string label = F.long_label();
+  string lab = F.long_label();
   int ok = 1;
 
   // check that the labels agree (implying that the fields and levels are equal as well as the suffix)
-  if (label != f.long_label())
+  if (lab != f.long_label())
     {
-      if (verbose) cout << "F has label " << label << ", but f has " << f.long_label() << endl;
+      if (verbose) cout << "F has label " << lab << ", but f has " << f.long_label() << endl;
       ok = 0;
     }
   // check that F has dim 1
   if (F.dimension() != 1)
     {
-      if (verbose) cout << label << ": F has dimension " << F.dimension() << ", not 1 " << endl;
+      if (verbose) cout << lab << ": F has dimension " << F.dimension() << ", not 1 " << endl;
       ok = 0;
     }
   // check W-eigenvalues:
   if (F.eQlist() != f.aqlist)
     {
-      if (verbose) cout << label << ": F has AL-eigenvalues\n" << F.eQlist() << ", but f has\n" << f.aqlist << endl;
+      if (verbose) cout << lab << ": F has AL-eigenvalues\n" << F.eQlist() << ", but f has\n" << f.aqlist << endl;
       ok = 0;
     }
   // check signs:
   if (F.get_sfe() != f.sfe)
     {
-      if (verbose) cout << label << ": F has sign " << F.get_sfe() << ", but f has " << f.sfe << endl;
+      if (verbose) cout << lab << ": F has sign " << F.get_sfe() << ", but f has " << f.sfe << endl;
       ok = 0;
     }
   // check T-eigenvalues:
@@ -3120,20 +3117,20 @@ int compare_dim1_newforms(const newform& f, const Newform& F, int verbose)
   vector<long> faP = f.aplist;
   if (FaP.size() > faP.size())
     {
-      if (verbose>1) cout << label << ": reducing F's aP list from " << FaP.size() << " to " << faP.size() << " entries" << endl;
+      if (verbose>1) cout << lab << ": reducing F's aP list from " << FaP.size() << " to " << faP.size() << " entries" << endl;
       FaP.resize(faP.size());
     }
   else
     if (faP.size() > FaP.size())
       {
-        if (verbose>1) cout << label << ": reducing f's aP list from " << faP.size() << " to " << FaP.size() << " entries" << endl;
+        if (verbose>1) cout << lab << ": reducing f's aP list from " << faP.size() << " to " << FaP.size() << " entries" << endl;
         faP.resize(FaP.size());
       }
   vector<long> Fap(FaP.size());
   std::transform(FaP.begin(), FaP.end(), Fap.begin(), [](auto& x){return I2long(num(x.get_val()));});
   if (faP!=Fap)
     {
-      if (verbose) cout << label << ": F has aP\n" << Fap << ", but f has\n" << faP << endl;
+      if (verbose) cout << lab << ": F has aP\n" << Fap << ", but f has\n" << faP << endl;
       ok = 0;
     }
 
@@ -3142,24 +3139,24 @@ int compare_dim1_newforms(const newform& f, const Newform& F, int verbose)
   int f_bcc = f.bc;
   int f_bc = (f_bcc==4? 2 : sign(f_bcc));
   int F_bc = F.base_change_code();
-  // cout << label << ": f_bcc = " << f_bcc << ", f_bc = " << f_bc << ", F_bc = " << F_bc << endl;
+  // cout << lab << ": f_bcc = " << f_bcc << ", f_bc = " << f_bc << ", F_bc = " << F_bc << endl;
   if (f_bc!=F_bc)
     {
-      if (verbose) cout << label << ": F has base change code " << F_bc << ", but f has " << f_bc << endl;
+      if (verbose) cout << lab << ": F has base change code " << F_bc << ", but f has " << f_bc << endl;
       ok = 0;
     }
 
   // compare cm codes (-d or 0 or 1 if not set)
   if ((f.cm!=F.cm_code()) && F.cm_code()!=1 /* not set */)
     {
-      if (verbose) cout << label << ": F has CM code " << F.cm_code() << ", but f has code " << f.cm << endl;
+      if (verbose) cout << lab << ": F has CM code " << F.cm_code() << ", but f has code " << f.cm << endl;
       ok = 0;
     }
 
   // compare self-twist discriminants (D or 0, always set)
   if (f.CMD!=F.self_twist_discriminant())
     {
-      if (verbose) cout << label << ": F has CMD = " << F.self_twist_discriminant() << ", but f has " << f.CMD << endl;
+      if (verbose) cout << lab << ": F has CMD = " << F.self_twist_discriminant() << ", but f has " << f.CMD << endl;
       ok = 0;
     }
   return ok;
