@@ -5,6 +5,7 @@
 
 int is_B_smooth(const INT& N, const INT& B)
 {
+  if (B.is_zero()) return 1;
   vector<INT> pr = pdivs(N);
   // cout << "N = "<<N<<" has prime factors "<<pr<<" and is ";
   int ans = std::all_of(pr.begin(), pr.end(), [B](const INT& p){return p<=B;});
@@ -28,7 +29,7 @@ int main ()
  cin >> char0;
  if (char0)
    charlist.push_back(scalar(0));
- cerr << "Enter list of characteristics, ending in either 0: " << flush;
+ cerr << "Enter list of characteristics, ending in 0: " << flush;
  scalar ch(1); // any nonzero
  while(ch!=0)
    {

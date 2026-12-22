@@ -1,6 +1,7 @@
 // FILE INT_HOM.CC: compute GL2 and SL2 integral homology (assuming that a geodata file exists)
 
-// Define GP_CODE to not compute it but only output a gp script to compute it
+// Define GP_SCRIPT to not compute it but only output a gp script to compute it
+#define GP_SCRIPT 0
 
 #include "geometry.h"
 #include "swan_hom.h"  // for show_invariants
@@ -13,7 +14,6 @@
 #define DEBUG 1   // verbose setting to use if not overridden locally
 #define PRETTY_INVARIANTS 0
 
-#define GP_SCRIPT 1
 
 int main ()
 {
@@ -50,7 +50,7 @@ int main ()
       verbose = VERBOSE;
 
       string geodata_dir = getenv_with_default("GEODATA_DIR", "geodata");
-      if (Quad::SD.read(geodata_dir, 0)<2)
+      if (!Quad::SD.read(geodata_dir, 0))
         {
           cout << "No geodata file exists for D = " << D << endl;
           cout << "Run make_geodata first!" << endl;
