@@ -14,8 +14,7 @@
 - qidl_labels
    -  Output a list of labels of ideals in a range of norms
 
-- looptest
-- qidltest
+- looptest, qidltest
    -  Test looper classes for integral elements and ideals
 
 - P1Ntest
@@ -34,15 +33,12 @@
 
 ## Programs to test homology computation and Hecke operators
 
-- hecketest
-- hecketest_modp
+- hecketest, hecketest_modp
    -   Simple test for Hecke operators
-- newhecke
-- newhecke_modp
+- newhecke, newhecke_modp
    -  Hecke operators: factored characteristic polynomials on the new cuspidal subspace
 
-- dimtable
-- dimtable_modp
+- dimtable, dimtable_modp
    -  Table of GL2/SL2 homology and cuspidal homology dimensions
 
 - homtest
@@ -50,32 +46,26 @@
 
 - int_hom
    -  Compute GL2 and SL2 integral homology (assuming that a geodata file exists).
-   -  Outputs a gp script in gp subdirectory or actually computes it
+      Outputs a gp script in gp subdirectory or actually computes it
 
 ## Programs to compute and display 1D newforms
 
-- compare_dim1_nf
-- compare_dim1_nf_loop
+- compare_dim1_nf, compare_dim1_nf_loop
    -  Read and compare precomputed (1-dimensional) newforms in newforms/ and newspaces/
 
-- modularity
-- modularity_modp
+- modularity, modularity_modp
    -  Check individual ap against input values for given level(s)
 
 - nftest
    -  Read and display precomputed 1D newforms data
 
-- moreap
-- moreap1
+- moreap, moreap1
    -  Compute more ap for given level(s) for 1D newforms (many or single P versions)
 
-- makenf
-- makenf_modp
-- makenf_loop
+- makenf, makenf_modp, makenf_loop
    -  Compute 1D newforms
 
-- nflist
-- nflist_loop
+- nflist, nflist_loop
    -  Concise list of precomputed 1D newforms
 
 ## Programs to compute / display dimension tables
@@ -106,16 +96,13 @@
 
 ## Programs to compute / display newforms of arbitrary dimension
 
-- make_nsp
-- make_nsp_loop
+- make_nsp, make_nsp_loop
    -   Program for creating Newspaces and general (d-dimensional) newforms
 
-- display_nsp
-- display_nsp_loop
+- display_nsp, display_nsp_loop
    -  Read and display precomputed Newspaces and general (d-dimensional) newforms
 
-- list_nsp
-- list_nsp_loop
+- list_nsp, list_nsp_loop
    -   Read and compactly display precomputed general (d-dimensional) newforms
 
 ## Miscellaneous / experimental
@@ -148,3 +135,4 @@
    - script to run makenf on one level for one field
 
 - demo.sh
+   - demonstration program
